@@ -83,10 +83,10 @@
   --info: oklch(0.52 0.105 223.128);
   --attention: oklch(0.705 0.213 47.604);
 
-  /* Rerun's own colours. apps/ui lays an organization's colours over them (lib/brand/css.ts). */
-  --brand: #4d34f7;
+  /* Octocrew's own colours (brandPalette('#3F007F')). apps/ui lays an organization's colours over them (lib/brand/css.ts). */
+  --brand: #3f007f;
   --brand-text: var(--brand);
-  --brand-tint: #b7a8ff;
+  --brand-tint: #bea7fd;
 
   /* "Relief" family: light comes from above, hence a light inner edge on the top and both sides, a
      diffuse veil under the top edge, a drop shadow below. Everything goes through box-shadow, the
@@ -206,9 +206,9 @@
   --info: oklch(0.789 0.154 211.53);
   --attention: oklch(0.75 0.183 55.934);
 
-  --brand: #4d34f7;
-  --brand-text: #b7a8ff;
-  --brand-tint: #b7a8ff;
+  --brand: #7a4ad0;
+  --brand-text: #ae8dfe;
+  --brand-tint: #c9b8fd;
 
   /* Solid fills are white in dark mode: one more white veil would show nothing. The relief comes
      from the opposite, a dark veil on the bottom, which leaves the top and sides pure white. On

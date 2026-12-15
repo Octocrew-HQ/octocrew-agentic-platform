@@ -38,9 +38,9 @@ const SURFACE = {
 } as const;
 
 const BRAND = {
-  base: "#4d34f7",
-  light: "#b7a8ff",
-  deep: "#220fa0",
+  base: "#3f007f",
+  light: "#bea7fd",
+  deep: "#2a0055",
 } as const;
 
 export const theme = {

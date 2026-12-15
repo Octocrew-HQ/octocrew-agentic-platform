@@ -191,7 +191,7 @@ html:not(.dark) .progress-fill {
   --brand-mark: var(--brand);
   --brand-ink: #fff;
   --brand-chart: var(--brand);
-  --brand-glow: #6850fc;
+  --brand-glow: #6911ee;
   /* The user's bubble, and what is written on it. */
   --bubble: var(--brand);
   --bubble-ink: #fff;
@@ -216,8 +216,8 @@ html:not(.dark) .progress-fill {
 .dark {
   --brand-mark: var(--brand);
   --brand-ink: #fff;
-  --brand-chart: #7a66ff;
-  --brand-glow: #6850fc;
+  --brand-chart: #ae8dfe;
+  --brand-glow: #6911ee;
   --bubble: var(--brand);
   --bubble-ink: #fff;
   --frame: oklch(0 0 0);
