@@ -35,11 +35,13 @@ type BuddyArtProps = {
     santaHat?: boolean
 }
 
-// Octocrew's octo standing where Rerun's block stood, its tentacle tips just in front of the floor
-// point, a little taller than the block was wide. At rest it wears its coworker's colour; at work, broken or waiting, the
-// state's. A placement ghost has no identity yet: it is drawn in the one colour it is given.
+// Octocrew's octo standing in the outline Rerun's block filled, from the back corner of its top
+// down to the front corner of its base, so the name and badges the board floats over that top
+// still clear it. At rest it wears its coworker's colour; at work, broken or waiting, the state's.
+// A placement ghost has no identity yet: it is drawn in the one colour it is given, eyes shut.
 export function BuddyArt({ uid, id, mood, look, plain, geometry = BUDDY_GEOMETRY, santaHat = false }: BuddyArtProps) {
-    const height = geometry.halfW * 2.3
+    const top = geometry.base.y - geometry.depth - geometry.halfH
+    const bottom = geometry.base.y + geometry.halfH * 0.9
     const color = plain ?? octoColor(buddyColor(id, look), mood)
-    return <Octo uid={uid} color={color} mood={plain ? 'asleep' : mood} cx={geometry.base.x} cy={geometry.base.y + geometry.halfH * 0.5 - height / 2} height={height} santaHat={santaHat && !plain} />
+    return <Octo uid={uid} color={color} mood={plain ? 'asleep' : mood} cx={geometry.base.x} cy={(top + bottom) / 2} height={bottom - top} santaHat={santaHat && !plain} />
 }

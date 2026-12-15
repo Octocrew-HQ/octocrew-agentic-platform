@@ -53,18 +53,22 @@ export function Octo({ color, mood, cx, cy, height, tile = false, santaHat = fal
     const legs = tile ? '#fff' : color
     // Thicker lines when the tile is small: thin ones vanish at avatar size.
     const stroke = tile ? 13 : 9
+    // iso-buddy-top carries the board's bob and shudder (styles.css). Its CSS transform would replace a
+    // transform attribute, so the placement sits on the group inside it.
     return (
-        <g transform={`translate(${cx} ${cy}) scale(${k}) translate(${-ART.cx} ${-ART.cy})`}>
-            {tile && <rect x={ART.cx - 100} y={ART.cy - 100} width={200} height={200} rx={44} fill={color} />}
-            <g transform={tile ? `translate(${ART.cx} ${ART.cy}) scale(0.86) translate(${-ART.cx} ${-ART.cy})` : undefined}>
-                <path d={`${HEAD} Z`} fill={tile ? 'none' : color} stroke="none" />
-                <path d={HEAD} fill="none" stroke={ink} strokeWidth={stroke} strokeLinecap="round" />
-                {TENTACLES.map(d => (
-                    <path key={d} d={d} fill="none" stroke={legs} strokeWidth={stroke} strokeLinecap="round" />
-                ))}
-                <Face ink="#fff" mood={mood} stroke={stroke} />
-                <path d={SPARKLE} fill={LIME} stroke={tile ? 'none' : ink} strokeWidth={tile ? 0 : 3} strokeLinejoin="round" />
-                {santaHat && <SantaHat uid={uid} fit={{ cx: 120, cy: 70, rx: 48, ry: 9, height: 62 }} lit />}
+        <g className="iso-buddy-top">
+            <g transform={`translate(${cx} ${cy}) scale(${k}) translate(${-ART.cx} ${-ART.cy})`}>
+                {tile && <rect x={ART.cx - 100} y={ART.cy - 100} width={200} height={200} rx={44} fill={color} />}
+                <g transform={tile ? `translate(${ART.cx} ${ART.cy}) scale(0.86) translate(${-ART.cx} ${-ART.cy})` : undefined}>
+                    <path d={`${HEAD} Z`} fill={tile ? 'none' : color} stroke="none" />
+                    <path d={HEAD} fill="none" stroke={ink} strokeWidth={stroke} strokeLinecap="round" />
+                    {TENTACLES.map(d => (
+                        <path key={d} d={d} fill="none" stroke={legs} strokeWidth={stroke} strokeLinecap="round" />
+                    ))}
+                    <Face ink="#fff" mood={mood} stroke={stroke} />
+                    <path d={SPARKLE} fill={LIME} stroke={tile ? 'none' : ink} strokeWidth={tile ? 0 : 3} strokeLinejoin="round" />
+                    {santaHat && <SantaHat uid={uid} fit={{ cx: 120, cy: 70, rx: 48, ry: 9, height: 62 }} lit />}
+                </g>
             </g>
         </g>
     )

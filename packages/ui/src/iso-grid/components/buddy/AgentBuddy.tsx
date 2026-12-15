@@ -8,6 +8,7 @@ import { useCoworkerPortraits } from '../../../inbox/coworker-portraits'
 import { usePrefersReducedMotion } from '../../../motion'
 import { hashUnit } from '../../iso'
 import type { BuddyLook } from '../../types'
+import { BUDDY_GEOMETRY } from './BuddyArt'
 import { buddyColor, type BuddyMood } from './buddy-look'
 import { useBuddyLookOf } from './buddy-looks'
 import { Octo, octoColor } from './Octo'
@@ -66,7 +67,7 @@ function BuddyFigure({ agentId, look: shownLook, mood = 'idle', size, animated =
             data-buddy-alive={moving && alive ? '' : undefined}
             data-buddy-still={moving ? undefined : ''}
             className={cn('relative inline-flex shrink-0', className)}
-            style={{ width: size, height: size, '--buddy-delay': `${(-hashUnit(agentId, 7) * 4).toFixed(2)}s` } as CSSProperties}
+            style={{ width: size, height: size, '--buddy-depth': BUDDY_GEOMETRY.depth, '--buddy-delay': `${(-hashUnit(agentId, 7) * 4).toFixed(2)}s` } as CSSProperties}
         >
             <svg viewBox="0 0 100 100" width="100%" height="100%" style={{ overflow: 'visible' }}>
                 <Octo uid={uid} tile color={octoColor(buddyColor(agentId, shownLook ?? worn), mood)} mood={mood} cx={50} cy={50} height={90} santaHat={santaHat} />
