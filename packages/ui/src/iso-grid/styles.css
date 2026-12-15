@@ -39,7 +39,7 @@
     /* Colour of a highlighted tile. Unlike the other grid tokens it is a whole colour, not a triplet:
        in light it takes the brand violet, which no triplet can carry. White on a light ground would
        not show, and the neutral ink of `--primary` would paint a shadow instead of a light. */
-    --iso-halo: var(--color-brand, #4d34f7);
+    --iso-halo: var(--color-brand, #3f007f);
     /* A buddy at rest. Its body stays dark in both themes, a figurine standing on the board and not
        a piece of the floor: that is what keeps its white face readable. What follows the floor is
        what it does to it, the shadow under its base and the label's plate. */

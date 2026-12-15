@@ -1,5 +1,3 @@
-import { MARK_PATH } from '@rerun/ui/logo'
-
 const LANDING_URL = 'https://rerun.build'
 const REPORT_EMAIL = 'help@rerun.build'
 
@@ -11,7 +9,6 @@ a:hover,button:hover{background:rgba(255,255,255,.08)}
 a:focus-visible,button:focus-visible{outline:2px solid #fafafa}
 .report{color:rgba(250,250,250,.56)}
 button{padding:6px 8px;color:rgba(250,250,250,.56)}
-svg{width:14px;height:14px}
 @media print{.badge{display:none}}
 `
 
@@ -21,7 +18,7 @@ function badgeMarkup(slug: string): string {
     return (
         `<style>${BADGE_STYLE}</style>` +
         `<div class="badge">` +
-        `<a href="${landing}" target="_blank" rel="noopener"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="${MARK_PATH}" fill="currentColor" fill-rule="evenodd"/></svg>Made with Rerun</a>` +
+        `<a href="${landing}" target="_blank" rel="noopener">Made with Rerun</a>` +
         `<a class="report" href="${report}">Report</a>` +
         `<button type="button" aria-label="Hide">&#x2715;</button>` +
         `</div>`

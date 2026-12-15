@@ -35,7 +35,6 @@ function MadeWithRerun({ className }: { className?: string }) {
             rel="noopener"
             className={`flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/12 bg-[#0b0b0c] px-3.5 py-2.5 text-xs font-medium text-[#fafafa] shadow-[0_8px_24px_rgba(0,0,0,.24)] ${className ?? ''}`}
         >
-            <BrandLogo compact aria-hidden className="size-4" />
             {t('madeWith')}
         </a>
     )

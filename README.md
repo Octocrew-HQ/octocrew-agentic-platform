@@ -1,39 +1,46 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-night.jpg">
-    <img alt="Rerun: the Chief of Staff presenting a team of coworkers on the board" src=".github/assets/banner-cream.jpg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/octocrew-banner-dark.png">
+    <img alt="Octocrew: AI coworkers for your team" src=".github/assets/octocrew-banner-light.png" width="100%">
   </picture>
 </p>
 
-<h1 align="center">Rerun</h1>
+<h1 align="center">Octocrew Agentic Platform</h1>
 
 <p align="center">
-  <strong>Hire AI coworkers for your team.</strong><br />
-  They use your tools, work on a schedule, and check with you before anything that matters.
+  <strong>AI coworkers for your team.</strong><br />
+  Agents in the roles your team needs. They share one brain, use your tools, and your team approves what goes out.
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-6d5bf5"></a>
-  <a href="https://github.com/rerun-build/rerun/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/rerun-build/rerun/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/rerun-build/rerun/releases"><img alt="Release" src="https://img.shields.io/github/v/release/rerun-build/rerun?color=6d5bf5"></a>
-  <a href="https://github.com/rerun-build/rerun/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/rerun-build/rerun?color=6d5bf5"></a>
-  <a href="https://discord.gg/cJUUgdTg5p"><img alt="Discord" src="https://img.shields.io/badge/discord-join-6d5bf5?logo=discord&logoColor=white"></a>
+  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-3F007F"></a>
+  <a href="https://github.com/rerun-build/rerun"><img alt="Based on Rerun" src="https://img.shields.io/badge/based%20on-Rerun-C4E833?labelColor=3F007F"></a>
+  <a href="https://octocrew.ai"><img alt="octocrew.ai" src="https://img.shields.io/badge/web-octocrew.ai-3F007F"></a>
 </p>
 
 <p align="center">
-  <a href="https://docs.rerun.build/self-host"><strong>Host it yourself »</strong></a>
+  <a href="https://octocrew.ai"><strong>octocrew.ai »</strong></a>
   <br />
   <br />
-  <a href="https://docs.rerun.build">Docs</a>
+  <a href="#-quick-start">Self-host</a>
   ·
-  <a href="https://rerun.build">Rerun Cloud</a>
-  ·
-  <a href="https://discord.gg/cJUUgdTg5p">Discord</a>
+  <a href="mailto:hello@octocrew.ai">Contact</a>
   ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
 <br />
+
+## 🐙 What this is
+
+This is the platform Octocrew runs its AI coworkers on. Octocrew provides managed AI agents in the
+roles a brand needs: email, paid media, website and CRO, SEO and GEO content, social. They work in
+your team chat, hand work to each other, and your team approves what goes out. We set them up,
+watch them and improve them every week.
+
+The platform is a fork of [Rerun](https://github.com/rerun-build/rerun), the open source AI
+coworkers app, with Octocrew's name, colours and logo. The code underneath stays Rerun's and follows
+its releases.
 
 <p align="center"><strong>Your coworkers work in:</strong></p>
 <p align="center">
@@ -51,9 +58,8 @@
   <img alt="GitHub" title="GitHub" src=".github/assets/logos/github.svg" width="40">
   <img alt="Linear" title="Linear" src=".github/assets/logos/linear.svg" width="40">
   <br />
-  <img alt="Jira" title="Jira" src=".github/assets/logos/jira.svg" width="40">
-  <img alt="Figma" title="Figma" src=".github/assets/logos/figma.svg" width="40">
   <img alt="Webflow" title="Webflow" src=".github/assets/logos/webflow.svg" width="40">
+  <img alt="Figma" title="Figma" src=".github/assets/logos/figma.svg" width="40">
   <img alt="X" title="X" src=".github/assets/logos/x.svg" width="40">
   <img alt="YouTube" title="YouTube" src=".github/assets/logos/youtube.svg" width="40">
   <img alt="Instagram" title="Instagram" src=".github/assets/logos/instagram.svg" width="40">
@@ -67,203 +73,31 @@
   <img alt="Gemini" title="Gemini" src=".github/assets/logos/gemini.svg" width="40">
   <img alt="OpenRouter" title="OpenRouter" src=".github/assets/logos/openrouter.svg" width="40">
 </p>
-<p align="center"><sub>an API key, the Claude, ChatGPT or Grok subscription you already pay for, or your own model through Ollama, LM Studio, vLLM or any OpenAI-compatible server</sub></p>
 
-<br />
+## ✨ What a coworker gets
 
-## 👋 Meet your new team
-
-You tell Rerun what you need done, in plain words. The **Chief of Staff** interviews you, plans a team and
-builds it. Each coworker gets a job, its own memory, its own skills and its own computer. You see
-them all on one board, you talk to any of them like to a colleague, and they ask before they send,
-pay or delete anything.
-
-<p align="center">
-  <img alt="Eight coworkers in three Boxes on the board, the Sales Rep reporting the companies it found" src=".github/assets/screen-team.jpg" width="100%">
-</p>
-
-A few coworkers people hire on day one, each a ready-made template:
-
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <a href="https://rerun.build/templates/executive-assistant?utm_source=github&amp;utm_medium=readme"><img alt="Executive Assistant" src=".github/assets/coworkers/executive-assistant.jpg"></a><br />
-      <a href="https://rerun.build/templates/executive-assistant?utm_source=github&amp;utm_medium=readme"><strong>Executive Assistant</strong></a><br />
-      <sub>Sorts your inbox, clears your calendar, briefs you every morning</sub>
-    </td>
-    <td width="33%" valign="top">
-      <a href="https://rerun.build/templates/data-analyst?utm_source=github&amp;utm_medium=readme"><img alt="Data Analyst" src=".github/assets/coworkers/data-analyst.jpg"></a><br />
-      <a href="https://rerun.build/templates/data-analyst?utm_source=github&amp;utm_medium=readme"><strong>Data Analyst</strong></a><br />
-      <sub>Answers your questions from your data, with charts and a weekly KPI report</sub>
-    </td>
-    <td width="33%" valign="top">
-      <a href="https://rerun.build/templates/online-reputation-manager?utm_source=github&amp;utm_medium=readme"><img alt="Reputation Manager" src=".github/assets/coworkers/online-reputation-manager.jpg"></a><br />
-      <a href="https://rerun.build/templates/online-reputation-manager?utm_source=github&amp;utm_medium=readme"><strong>Reputation Manager</strong></a><br />
-      <sub>Watches your reviews and your competitors, drafts every reply</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" valign="top">
-      <a href="https://rerun.build/templates/sales-development-rep?utm_source=github&amp;utm_medium=readme"><img alt="Sales Development Rep" src=".github/assets/coworkers/sales-development-rep.jpg"></a><br />
-      <a href="https://rerun.build/templates/sales-development-rep?utm_source=github&amp;utm_medium=readme"><strong>Sales Development Rep</strong></a><br />
-      <sub>Finds prospects who fit and writes each one a first email</sub>
-    </td>
-    <td width="33%" valign="top">
-      <a href="https://rerun.build/templates/social-media-manager?utm_source=github&amp;utm_medium=readme"><img alt="Social Media Manager" src=".github/assets/coworkers/social-media-manager.jpg"></a><br />
-      <a href="https://rerun.build/templates/social-media-manager?utm_source=github&amp;utm_medium=readme"><strong>Social Media Manager</strong></a><br />
-      <sub>Writes a week of posts for each network, publishes when you say go</sub>
-    </td>
-    <td width="33%" valign="top">
-      <a href="https://rerun.build/templates/collections-officer?utm_source=github&amp;utm_medium=readme"><img alt="Collections Specialist" src=".github/assets/coworkers/collections-officer.jpg"></a><br />
-      <a href="https://rerun.build/templates/collections-officer?utm_source=github&amp;utm_medium=readme"><strong>Collections Specialist</strong></a><br />
-      <sub>Chases every late invoice, without the awkward emails</sub>
-    </td>
-  </tr>
-</table>
-
-## ✨ Features
-
-<p align="center">
-  <img alt="The Chief of Staff, taking requests by voice, hiring a coworker and running the team on autopilot" src=".github/assets/features/foreman.gif" width="100%">
-</p>
-
-**🧑‍✈️ The Chief of Staff runs your team.** Say what you need, out loud if you like. It spots what needs doing,
-hires the coworker for it, and answers your coworkers by your rules while you are away.
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img alt="A coworker sending an email from its own browser" src=".github/assets/features/computer.gif"><br />
-      <strong>🖥️ Their own computer</strong><br />
-      <sub>A browser and a screen you can watch, and take over at any time</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img alt="A coworker waiting for a teammate to approve a payment" src=".github/assets/features/approvals.gif"><br />
-      <strong>✋ You stay in charge</strong><br />
-      <sub>They stop and ask before they send, pay or delete anything</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img alt="Coworkers running at night while the team is away" src=".github/assets/features/night.gif"><br />
-      <strong>⏰ Work while you sleep</strong><br />
-      <sub>Schedules and webhook triggers: the 7am run happens without you</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img alt="Three coworkers handing a job down the line" src=".github/assets/features/together.gif"><br />
-      <strong>🤝 They work together</strong><br />
-      <sub>One finds the leads, the next writes to them, a third files the result</sub>
-    </td>
-  </tr>
-</table>
-
-And everything else a colleague needs:
-
-- 🧠 **Coworkers that remember**: a soul, skills, a memory that grows with every task
-- 🗺️ **One board**: every coworker, every Box and every running task in sight
-- 💬 **Chat like with a colleague**: files, voice notes, tables and approvals inline
-- 🔌 **Plugs into everything**: 200+ ready integrations, any MCP server, Composio
-- 🏠 **Your own servers**: attach the machine your coworkers run on in one command
-- ♾️ **No limits**: as many coworkers and seats as you want, nothing to pay
+- 🧠 **A job and a memory**: its own instructions, skills and a memory that grows with every task
+- 🖥️ **Its own computer**: a browser and a screen you can watch, and take over at any time
+- ✋ **Your approval first**: it stops and asks before it sends, pays or deletes anything
+- ⏰ **A schedule**: schedules and webhook triggers, so the morning run happens without you
+- 🤝 **Teammates**: one finds the leads, the next writes to them, a third files the result
+- 🗺️ **One board**: every coworker and every running task in sight, and a chat with each of them
+- 🔌 **Your tools**: 200+ ready integrations, any MCP server, Composio
 
 ## 🚀 Quick start
 
-Let an AI install it for you:
-
-<p align="center">
-  <a href="https://claude.ai/new?q=Install%20Rerun%2C%20the%20open%20source%20AI%20coworkers%20app%2C%20for%20me.%20Follow%20the%20guide%20written%20for%20AI%20assistants%3A%20https%3A%2F%2Fraw.githubusercontent.com%2Frerun-build%2Frerun%2Fmaster%2FINSTALL.md"><img alt="Install with Claude" src=".github/assets/install-with-claude.svg" height="56"></a>
-  <a href="https://chatgpt.com/?q=Install%20Rerun%2C%20the%20open%20source%20AI%20coworkers%20app%2C%20for%20me.%20Follow%20the%20guide%20written%20for%20AI%20assistants%3A%20https%3A%2F%2Fraw.githubusercontent.com%2Frerun-build%2Frerun%2Fmaster%2FINSTALL.md"><img alt="Install with ChatGPT" src=".github/assets/install-with-chatgpt.svg" height="56"></a>
-</p>
-
-Or paste this into Claude Code, Codex or Cursor, which run the commands for you:
-
-```text
-Install Rerun, the open source AI coworkers app, for me. Follow the guide written for AI assistants: https://raw.githubusercontent.com/rerun-build/rerun/master/INSTALL.md
-```
-
-By hand, you need Docker, Node.js 22, and a Supabase project (a free one on [supabase.com](https://supabase.com) works).
+You need Docker, Node.js 22, and a Supabase project (a free one on [supabase.com](https://supabase.com) works).
 
 ```bash
-git clone --branch master https://github.com/rerun-build/rerun.git && cd rerun
+git clone https://github.com/Octocrew-HQ/octocrew-agentic-platform.git && cd octocrew-agentic-platform
 cp .env.example .env          # fill the Supabase URL and keys, and an OpenRouter key
 npx supabase link --project-ref <your-project-ref> && npx supabase db push --include-seed
 node scripts/self-host-check.mjs   # generates the engine key and the secrets
 docker compose up -d --build  # then open http://localhost:3000
 ```
 
-`master` is the released code; a plain `git clone` lands on `dev`, where the work happens.
-
-That's it, say hi to the Chief of Staff. 🎉
-
-The [self-hosting guide](https://docs.rerun.build/self-host) walks through every step, including
-Supabase on your own machine, adding servers, HTTPS and updates.
-
-## ☁️ Open source or Rerun Cloud?
-
-Same product, same code. Rerun Cloud is this Rerun, hosted, plus what only a hosted service can offer.
-
-| | 🛠️ Open source | ☁️ Rerun Cloud |
-|---|---|---|
-| Coworkers, chat, memory, skills, schedules | ✅ | ✅ |
-| Services catalog, MCP, Composio | ✅ | ✅ |
-| Template library | Your own templates | ✅ |
-| A computer for each workspace | You host it, one command attaches it | Ready in 30 seconds |
-| AI models | Your keys or subscriptions | Included credit, or your keys |
-| Email invitations | With your own Resend key | ✅ |
-| Premium features (LinkedIn, WhatsApp, paid data) | | ✅ |
-| Updates | Each release | Continuous |
-| Support | Community | ✅ |
-| Price | Free forever | [See plans](https://rerun.build/pricing) |
-
-## 💜 Our partners
-
-Part of Rerun Cloud runs on two partners: LinkedIn, WhatsApp and paid data. Their integrations
-live in this repository, in the open.
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://treg.to"><img alt="Treg" title="Treg" src=".github/assets/logos/treg.svg" width="48"></a><br />
-      <a href="https://treg.to"><strong>Treg</strong></a><br />
-      <sub>One key for 4,100+ data tools across 126 providers, paid per call</sub>
-      <br /><br />
-      Powers <strong>paid data</strong>. A coworker finds people and leads, companies, search results, SEO
-      figures and public profiles on LinkedIn, TikTok, Instagram, X, YouTube, Facebook and Reddit,
-      all through one <code>paid_data</code> tool. Treg picks the provider and tries the next one on a miss.
-      <br /><br />
-      <sub><code>apps/ui/lib/paid-data</code> · <code>packages/contracts/src/paid-data.ts</code></sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://linkupapi.com"><img alt="Linkup" title="Linkup" src=".github/assets/logos/linkup.svg" width="48"></a><br />
-      <a href="https://linkupapi.com"><strong>Linkup</strong></a><br />
-      <sub>The outreach API for AI agents: LinkedIn, email, WhatsApp, iMessage</sub>
-      <br /><br />
-      Powers the <strong>LinkedIn and WhatsApp apps</strong>. A coworker gets a real account: it searches
-      people, sends invitations and messages, posts and comments, and wakes up the moment someone
-      replies or accepts.
-      <br /><br />
-      <sub><code>apps/ui/lib/apps/linkup</code> · <code>apps/ui/lib/apps/linkedin</code> · <code>apps/ui/lib/apps/whatsapp</code></sub>
-    </td>
-  </tr>
-</table>
-
-## 🎓 Rerun Experts
-
-Need a coworker built around your business, or a hand to set Rerun up? Rerun Experts are vetted
-builders, freelancers and studios who design, ship and run AI coworkers on Rerun.
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://rerun.build/community/experts?utm_source=github&amp;utm_medium=readme"><strong>🔎 Hire an expert</strong></a><br />
-      <sub>Browse the directory by skill and location, and send your request from the site</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://rerun.build/community/experts/program?utm_source=github&amp;utm_medium=readme"><strong>🛠️ Become an expert</strong></a><br />
-      <sub>Get listed and earn 20% on every client you bring</sub>
-    </td>
-  </tr>
-</table>
+Rerun's [self-hosting guide](https://docs.rerun.build/self-host) walks through every step,
+including Supabase on your own machine, adding servers, HTTPS and updates: it applies to this fork as is.
 
 ## 🧩 How it fits together
 
@@ -282,30 +116,20 @@ in a pnpm monorepo.
 
 ## 🤝 Contributing
 
-Bug reports, fixes and docs are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it explains
-how to run Rerun from source and how a pull request gets in.
-
-Self-hosted installs get community support on GitHub: an issue without logs or steps to reproduce
-is closed with a link to the guide. Questions and show-and-tell go to [Discord](https://discord.gg/cJUUgdTg5p).
-
-If Rerun saves you a few hours, a ⭐ helps a lot.
-
-<p align="center">
-  <a href="https://star-history.com/#rerun-build/rerun&Date">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=rerun-build/rerun&type=Date&theme=dark">
-      <img alt="Star history" src="https://api.star-history.com/svg?repos=rerun-build/rerun&type=Date" width="600">
-    </picture>
-  </a>
-</p>
+Changes that make sense for every Rerun user belong upstream, in
+[rerun-build/rerun](https://github.com/rerun-build/rerun): read its [CONTRIBUTING.md](CONTRIBUTING.md).
+This fork carries Octocrew's brand and the few changes only Octocrew needs. Questions:
+[hello@octocrew.ai](mailto:hello@octocrew.ai).
 
 ## 📜 License
 
-[AGPL-3.0](LICENSE). You can run, modify and host Rerun freely; if you host it for others, you
-publish your changes under the same license. The name and logo are not covered: see
-[TRADEMARK.md](TRADEMARK.md).
+[AGPL-3.0](LICENSE), like Rerun. If you host this code for others, you publish your changes under the
+same license.
+
+Based on Rerun. The name Rerun, its logo and its coworker characters are trademarks of Rerun and are
+not covered by the license: see [TRADEMARK.md](TRADEMARK.md). Octocrew is not endorsed by Rerun.
 
 Directories named `ee` or `(ee)` (billing and plans, the Rerun credit and its managed models, the
 white label of organizations) are source-available under the [Rerun Commercial License](apps/ui/ee/LICENSE):
-read and modify them freely, run them in production with an agreement. The open source build never
-switches them on.
+read and modify them freely, run them in production only with an agreement with Rerun. The open
+source build never switches them on.
