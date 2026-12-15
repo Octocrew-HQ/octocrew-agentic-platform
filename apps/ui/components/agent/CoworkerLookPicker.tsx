@@ -18,6 +18,10 @@ const SWATCHES = Object.entries(COWORKER_SWATCH_NAMES).map(([color, name]) => ({
 const PALETTE = new Set<string>(COWORKER_PALETTE)
 const RAINBOW = 'conic-gradient(from 180deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)'
 
+// Octocrew's octo draws only its colour: the material, face and sticker of Rerun's block stay hidden,
+// kept in code so the fork merges upstream cleanly.
+const BLOCK_LOOKS = false
+
 const pick = <T,>(list: readonly T[]) => list[Math.floor(Math.random() * list.length)]
 
 const FACE_SIDE = 22
@@ -194,7 +198,7 @@ export function CoworkerLookPicker({ agentId, look, onChange, disabled, layout =
     if (layout === 'tabs') {
         return (
             <Tabs defaultValue="color" onValueChange={value => isLookTab(value) && onTabChange?.(value)} className="flex w-full flex-col gap-3" style={{ '--look-surface': 'var(--popover)' } as CSSProperties}>
-                <TabsList className="w-full">
+                <TabsList className={cn('w-full', !BLOCK_LOOKS && 'hidden')}>
                     <TabsTrigger value="color" className="flex-1">
                         {t('color')}
                     </TabsTrigger>
@@ -211,14 +215,18 @@ export function CoworkerLookPicker({ agentId, look, onChange, disabled, layout =
                 <TabsContent value="color">
                     <ColorChoices {...section} />
                 </TabsContent>
-                <TabsContent value="material">
-                    <MaterialChoices {...section} size={44} />
-                </TabsContent>
-                <TabsContent value="face" className="flex flex-col gap-3">
-                    <EyesChoices {...section} />
-                    <MouthChoices {...section} />
-                </TabsContent>
-                <TabsContent value="sticker">{stickerPicker}</TabsContent>
+                {BLOCK_LOOKS && (
+                    <>
+                        <TabsContent value="material">
+                            <MaterialChoices {...section} size={44} />
+                        </TabsContent>
+                        <TabsContent value="face" className="flex flex-col gap-3">
+                            <EyesChoices {...section} />
+                            <MouthChoices {...section} />
+                        </TabsContent>
+                        <TabsContent value="sticker">{stickerPicker}</TabsContent>
+                    </>
+                )}
                 {actions}
             </Tabs>
         )
@@ -235,18 +243,22 @@ export function CoworkerLookPicker({ agentId, look, onChange, disabled, layout =
             <Field label={t('color')}>
                 <ColorChoices {...section} />
             </Field>
-            <Field label={t('material')}>
-                <MaterialChoices {...section} size={52} />
-            </Field>
-            <Field label={t('eyes')}>
-                <EyesChoices {...section} />
-            </Field>
-            <Field label={t('mouth')}>
-                <MouthChoices {...section} />
-            </Field>
-            <Field label={t('sticker')}>
-                <div className="max-w-md">{stickerPicker}</div>
-            </Field>
+            {BLOCK_LOOKS && (
+                <>
+                    <Field label={t('material')}>
+                        <MaterialChoices {...section} size={52} />
+                    </Field>
+                    <Field label={t('eyes')}>
+                        <EyesChoices {...section} />
+                    </Field>
+                    <Field label={t('mouth')}>
+                        <MouthChoices {...section} />
+                    </Field>
+                    <Field label={t('sticker')}>
+                        <div className="max-w-md">{stickerPicker}</div>
+                    </Field>
+                </>
+            )}
         </div>
     )
 }

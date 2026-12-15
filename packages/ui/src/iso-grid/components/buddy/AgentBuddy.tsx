@@ -5,33 +5,15 @@ import { cn } from '../../../cn'
 import { useFestive } from '../../../festive/festive'
 import { CoworkerPortrait } from '../../../inbox/CoworkerPortrait'
 import { useCoworkerPortraits } from '../../../inbox/coworker-portraits'
-import { useBuddyBlinks } from '../../hooks/useBuddyBlinks'
 import { usePrefersReducedMotion } from '../../../motion'
 import { hashUnit } from '../../iso'
-import type { BuddyEyes, BuddyLook } from '../../types'
-import { BUDDY_GEOMETRY, BuddyArt } from './BuddyArt'
-import { buddyEyes, type BuddyMood } from './buddy-look'
+import type { BuddyLook } from '../../types'
+import { buddyColor, type BuddyMood } from './buddy-look'
 import { useBuddyLookOf } from './buddy-looks'
-import type { BoxGeometry } from './RoundedBox'
+import { Octo, octoColor } from './Octo'
 
-// An agent's buddy away from the board: the same block, colour and eyes as on it, the ones its
-// coworker was given or else the ones its id hashes to.
+// An agent's avatar away from the board: Octocrew's octo in the same colour as on it.
 
-// Below this width the board's block is too squat for its face to read: the buddy stands taller,
-// its face is painted flat and larger, and it loses its mouth.
-const SMALL_BELOW = 40
-const SMALL_GEOMETRY: BoxGeometry = { ...BUDDY_GEOMETRY, depth: 30 }
-const SMALL_FACE_SCALE = 1.6
-// Smaller, its sticker would be a speck of two or three pixels.
-const STICKER_MIN_SIZE = 18
-// Eyes whose thin strokes do not survive a few pixels are drawn as their closest solid shape.
-const SMALL_EYES: Partial<Record<BuddyEyes, BuddyEyes>> = { glasses: 'round', shades: 'visor', line: 'pill', dot: 'round' }
-function smallLook(agentId: string, look: BuddyLook): BuddyLook {
-    const eyes = buddyEyes(agentId, look)
-    return { ...look, mouth: 'none', eyes: SMALL_EYES[eyes] ?? eyes }
-}
-
-const MARGIN = 2
 const MOTION: Partial<Record<BuddyMood, 'bob' | 'shudder'>> = { working: 'bob', error: 'shudder' }
 
 type AgentBuddyProps = {
@@ -68,20 +50,14 @@ export function AgentBuddy(props: AgentBuddyProps) {
     return <CoworkerPortrait name={known?.name ?? props.name ?? ''} imageUrl={known?.imageUrl} mood={props.mood} size={props.size} animated={props.animated} badge={props.badge} className={props.className} />
 }
 
-function BuddyFigure({ agentId, look: shownLook, mood = 'idle', size, animated = true, alive = false, facing = 'left', closesEyesAtRest = false, badge, className }: AgentBuddyProps) {
+// Octocrew's octo on its tile, in its coworker's colour (the one it was given, or else the one its id
+// hashes to), or in the state's while it works, breaks or waits.
+function BuddyFigure({ agentId, look: shownLook, mood = 'idle', size, animated = true, alive = false, badge, facing = 'left', className }: AgentBuddyProps) {
     const worn = useBuddyLookOf(agentId)
     const santaHat = useFestive()
-    const look = shownLook ?? worn
     const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
     const reducedMotion = usePrefersReducedMotion()
-    useBuddyBlinks()
-    const small = size < SMALL_BELOW
-    const geometry = small ? SMALL_GEOMETRY : BUDDY_GEOMETRY
     const moving = animated && !reducedMotion
-
-    const side = geometry.halfW * 2 + MARGIN * 2
-    const blockCentreY = geometry.base.y - geometry.depth / 2
-    const viewBox = `${geometry.base.x - side / 2} ${blockCentreY - side / 2} ${side} ${side}`
 
     return (
         <span
@@ -90,20 +66,10 @@ function BuddyFigure({ agentId, look: shownLook, mood = 'idle', size, animated =
             data-buddy-alive={moving && alive ? '' : undefined}
             data-buddy-still={moving ? undefined : ''}
             className={cn('relative inline-flex shrink-0', className)}
-            style={
-                {
-                    width: size,
-                    height: size,
-                    '--iso-buddy-body': 'var(--iso-buddy-mascot-body)',
-                    '--buddy-depth': geometry.depth,
-                    '--buddy-delay': `${(-hashUnit(agentId, 7) * 4).toFixed(2)}s`,
-                    '--buddy-blink-delay': `${(-hashUnit(agentId, 9) * 4.6).toFixed(2)}s`,
-                    filter: mood === 'asleep' ? 'saturate(0.2) brightness(0.75)' : undefined,
-                } as CSSProperties
-            }
+            style={{ width: size, height: size, '--buddy-delay': `${(-hashUnit(agentId, 7) * 4).toFixed(2)}s` } as CSSProperties}
         >
-            <svg viewBox={viewBox} width="100%" height="100%" style={{ overflow: 'visible', transform: facing === 'right' ? 'scaleX(-1)' : undefined }}>
-                <BuddyArt uid={uid} id={agentId} mood={mood} look={small ? smallLook(agentId, look) : look} geometry={geometry} lit={!small} faceScale={small ? SMALL_FACE_SCALE : 1} detail={size / side} closesEyesAtRest={closesEyesAtRest} sticker={size >= STICKER_MIN_SIZE ? look.sticker : undefined} stickerMirrored={facing === 'right'} santaHat={santaHat} />
+            <svg viewBox="0 0 100 100" width="100%" height="100%" style={{ overflow: 'visible' }}>
+                <Octo uid={uid} tile color={octoColor(buddyColor(agentId, shownLook ?? worn), mood)} mood={mood} cx={50} cy={50} height={90} santaHat={santaHat} />
             </svg>
             {badge && <span className={cn('absolute -bottom-1 flex', facing === 'right' ? '-left-1' : '-right-1')}>{badge}</span>}
         </span>
