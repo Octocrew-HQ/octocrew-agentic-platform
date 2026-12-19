@@ -9,18 +9,12 @@ function buddy(size: number, facing: 'left' | 'right') {
     return renderToStaticMarkup(createElement(AgentBuddy, { agentId: 'a', look: LOOK, size, facing, animated: false }))
 }
 
+// Octocrew's octo shows its coworker's colour and no sticker: Rerun's block printed one on its top.
 describe('a buddy away from the board', () => {
-    it.each([18, 28, 36, 96])('wears its sticker at %ipx, facing either way', size => {
-        expect(buddy(size, 'left')).toContain('🦊')
-        expect(buddy(size, 'right')).toContain('🦊')
-    })
-
-    it('goes without it below 18px, where it would be a speck', () => {
-        expect(buddy(16, 'right')).not.toContain('🦊')
-    })
-
-    it('flips its sticker back when it faces right, so it never reads mirrored', () => {
-        expect(buddy(28, 'right')).toContain('rotate(90) scale(-1 1)')
-        expect(buddy(28, 'left')).not.toContain('scale(-1 1)')
+    it.each([16, 28, 96])('wears its colour and no sticker at %ipx, facing either way', size => {
+        for (const facing of ['left', 'right'] as const) {
+            expect(buddy(size, facing)).toContain('#7c3aed')
+            expect(buddy(size, facing)).not.toContain('🦊')
+        }
     })
 })

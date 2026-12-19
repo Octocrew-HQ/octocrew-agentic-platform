@@ -82,8 +82,8 @@ describe('CoworkerDock', () => {
 
         expect(buddyOf('dressed')?.querySelector('svg')).not.toBeNull()
         expect(buddyOf('dressed')?.innerHTML).toContain('#00b862')
-        expect(buddyOf('dressed')?.innerHTML).toContain('feTurbulence')
-        expect(buddyOf('plain')?.innerHTML).not.toContain('feTurbulence')
+        // Octocrew's octo wears the colour only: Rerun's block also wore the material.
+        expect(buddyOf('dressed')?.innerHTML).not.toContain('feTurbulence')
     })
 
     it('keeps the hashed look for a look this page cannot draw', async () => {

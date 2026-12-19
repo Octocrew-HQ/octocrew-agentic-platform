@@ -41,12 +41,13 @@ describe('CoworkerLooks', () => {
         expect(plain).not.toContain('#00b862')
     })
 
-    it('carries the material it was given, and leaves the block of a look without one classic', async () => {
-        board.agents = [{ id: 'furry', look: { eyes: 'heart', mouth: 'cat', color: '#00b862', material: 'fluffy' } }, { id: 'plain', look: { eyes: 'heart', mouth: 'cat', color: '#00b862' } }]
+    it('draws the octo in the colour it was given, whatever material its look names', async () => {
+        board.agents = [{ id: 'furry', look: { eyes: 'heart', mouth: 'cat', color: '#00b862', material: 'fluffy' } }, { id: 'plain', look: { eyes: 'heart', mouth: 'cat', color: '#f0127f' } }]
         const [furry, plain] = await renderBuddies({ agentId: 'furry', size: 64 }, { agentId: 'plain', size: 64 })
 
-        expect(furry).toContain('feTurbulence')
-        expect(plain).not.toContain('feTurbulence')
+        expect(furry).toContain('#00b862')
+        expect(furry).not.toContain('feTurbulence')
+        expect(plain).toContain('#f0127f')
     })
 
     it('draws the look a picker previews over the one the coworker wears', async () => {
